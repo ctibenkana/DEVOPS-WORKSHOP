@@ -184,6 +184,17 @@ Before starting the workshop, ensure you have:
 - [ ] A code editor (VS Code recommended)
 - [ ] Basic command-line knowledge
 
+### Repository Maintainers: Initial Setup
+
+**Important**: After merging this PR, run the setup script to create module branches:
+
+```bash
+# Run the automated setup script
+./setup-module-branches.sh
+```
+
+This will create all 8 module branches. See [SETUP_INSTRUCTIONS.md](./SETUP_INSTRUCTIONS.md) for detailed setup information.
+
 ### Quick Start
 
 1. **Clone this repository**
