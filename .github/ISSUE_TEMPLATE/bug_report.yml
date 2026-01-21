@@ -8,18 +8,15 @@ body:
       value: |
         Thanks for taking the time to report this bug! Please fill out the information below to help us fix it quickly.
 
-        **Note:** After creating this issue, you can add additional labels:
-        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
-        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
-        - **Work Style**: solo, pair, or team (filter by typing `work:`)
-        - **Impact**: add the matching label like `impact: students`
 
   - type: textarea
     id: what-broken
     attributes:
       label: "What is broken?"
-      description: "A clear description of what's not working"
-      placeholder: "e.g., Login button doesn't respond when clicked"
+      description: "What should happen vs what actually happens"
+      placeholder: |
+        Expected:
+        Actual:
     validations:
       required: true
 
@@ -44,56 +41,17 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: impact
+  - type: textarea
+    id: steps
     attributes:
-      label: "Who is affected?"
-      description: "Select the primary group impacted"
-      options:
-        - Students
-        - Staff
-        - HR
-        - Finance
-        - Academics
-        - Other (please specify)
-    validations:
-      required: true
-
-  - type: input
-    id: impact-other
-    attributes:
-      label: "Other impacted group (optional)"
-      description: "Only fill this if you selected Other above"
-      placeholder: "e.g., Library, Admissions"
+      label: "Steps to reproduce (optional)"
+      description: "How can we reproduce this bug?"
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
     validations:
       required: false
-
-  - type: input
-    id: source-reference
-    attributes:
-      label: "Source reference (optional)"
-      description: "If known, add a branch name, commit SHA, or release tag"
-      placeholder: "e.g., main, feature/fees-ui, a1b2c3d"
-    validations:
-      required: false
-
-  - type: textarea
-    id: expected
-    attributes:
-      label: "Expected behavior"
-      description: "What should happen?"
-      placeholder: "Describe what you expected to happen"
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: "Actual behavior"
-      description: "What actually happens?"
-      placeholder: "Describe what actually happens instead"
-    validations:
-      required: true
 
   - type: dropdown
     id: severity
@@ -129,22 +87,32 @@ body:
         - label: "Yes, this is a regression"
 
   - type: textarea
-    id: steps
-    attributes:
-      label: "Steps to reproduce (optional)"
-      description: "How can we reproduce this bug?"
-      placeholder: |
-        1. Go to '...'
-        2. Click on '...'
-        3. See error
-    validations:
-      required: false
-
-  - type: textarea
     id: additional
     attributes:
       label: "Additional context (optional)"
       description: "Add screenshots, error messages, or any other relevant information"
-      placeholder: "Paste screenshots or additional details here"
+      placeholder: |
+        Paste screenshots or additional details here.
+        If known, include a branch name, commit SHA, or release tag (e.g., main, feature/fees-ui, a1b2c3d).
     validations:
       required: false
+
+  - type: dropdown
+    id: debug-vibe
+    attributes:
+      label: "Debug vibe (just for fun)"
+      description: "Pick a helpful mental mode for this bug"
+      options:
+        - "Pick a vibe"
+        - "🪶 Minor \"kasobya\" (small error)"
+        - "🐞 Rolex stuck (tiny but irritating)"
+        - "🛠️ It worked on my machine"
+        - "🤔 Anyhowly mystery (weird, hard to trace)"
+        - "😅 Jayden situation (unexpected behaviour)"
+        - "🧩 The code is \"nyosing\" me"
+        - "📖 Wisdom in the debug (Prov 24:3)"
+        - "🚦 Kampala traffic patience"
+        - "🌪️ Total system \"kaveera\" (chaos)"
+        - "⚡ Three-phase break (serious impact)"
+    validations:
+      required: true

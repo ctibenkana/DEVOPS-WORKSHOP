@@ -8,28 +8,25 @@ body:
       value: |
         Suggest an improvement to existing features or code.
 
-        **Note:** After creating this issue, you can add additional labels:
-        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
-        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
-        - **Work Style**: solo, pair, or team (filter by typing `work:`)
-        - **Impact**: add the matching label like `impact: students`
-        - **Effort**: small, medium, or large (filter by typing `effort:`)
 
   - type: textarea
-    id: current-state
+    id: improvement-details
     attributes:
-      label: "Current State"
-      description: "What currently exists that needs improvement?"
-      placeholder: "Describe the current functionality or code"
+      label: "Improvement details"
+      description: "What exists today, what should change, and why it matters?"
+      placeholder: |
+        Current state:
+        Proposed improvement:
+        Benefits:
     validations:
       required: true
 
-  - type: textarea
-    id: proposed-improvement
+  - type: input
+    id: affected-areas
     attributes:
-      label: "Proposed Improvement"
-      description: "What specific improvement are you suggesting?"
-      placeholder: "Describe how it should be improved"
+      label: "Affected Areas"
+      description: "Which parts of the system will be affected?"
+      placeholder: "e.g., Dashboard, API, Database queries"
     validations:
       required: true
 
@@ -49,57 +46,12 @@ body:
     validations:
       required: true
 
-  - type: textarea
-    id: benefits
-    attributes:
-      label: "Expected Benefits"
-      description: "What improvements will this bring?"
-      placeholder: |
-        - Faster page load times
-        - Better user experience
-        - Easier to maintain
-    validations:
-      required: true
-
-  - type: input
-    id: affected-areas
-    attributes:
-      label: "Affected Areas"
-      description: "Which parts of the system will be affected?"
-      placeholder: "e.g., Dashboard, API, Database queries"
-    validations:
-      required: true
-
   - type: input
     id: dependencies
     attributes:
       label: "Dependencies (optional)"
       description: "List related issues or blockers, if any"
       placeholder: "e.g., #123, #456, waiting on API update"
-    validations:
-      required: false
-
-  - type: dropdown
-    id: impact
-    attributes:
-      label: "Who is affected?"
-      description: "Select the primary group impacted"
-      options:
-        - Students
-        - Staff
-        - HR
-        - Finance
-        - Academics
-        - Other (please specify)
-    validations:
-      required: true
-
-  - type: input
-    id: impact-other
-    attributes:
-      label: "Other impacted group (optional)"
-      description: "Only fill this if you selected Other above"
-      placeholder: "e.g., Library, Admissions"
     validations:
       required: false
 
@@ -116,22 +68,29 @@ body:
       required: false
 
   - type: textarea
-    id: definition-of-done
+    id: additional
     attributes:
-      label: "Definition of done"
-      description: "Short checklist of what must be true to close this improvement"
+      label: "Additional context (optional)"
+      description: "Any benchmarks, examples, references, who is affected, or definition of done?"
       placeholder: |
-        - [ ] Improvement implemented
-        - [ ] No regressions observed
-        - [ ] Notes updated (if needed)
+        Links to similar implementations, performance metrics, etc.
+        If useful, include a short definition-of-done checklist.
     validations:
       required: false
 
-  - type: textarea
-    id: additional
+  - type: dropdown
+    id: improvement-spirit
     attributes:
-      label: "Additional Context (optional)"
-      description: "Any benchmarks, examples, or references?"
-      placeholder: "Links to similar implementations, performance metrics, etc."
+      label: "Improvement spirit (just for fun)"
+      description: "Pick a tone for the polish"
+      options:
+        - "Pick the spirit"
+        - "😊 Better dev life"
+        - "🏗️ \"Paka chini\" (solid/grounded) optimization"
+        - "✨ Making it \"snatched\" (looking flawless)"
+        - "🚀 Moving \"from glory to glory\" (continuous growth)"
+        - "📖 Finish strong (Gal 6:9)"
+        - "⚡ Speed tune-up"
+        - "🔍 Clarity pass"
     validations:
-      required: false
+      required: true

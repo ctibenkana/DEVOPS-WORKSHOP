@@ -8,78 +8,40 @@ body:
       value: |
         Use this template for large, complex features that span multiple smaller issues.
 
-        **Note:** After creating this issue, you can add additional labels:
-        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
-        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
-        - **Work Style**: solo, pair, or team (filter by typing `work:`)
-        - **Impact**: add the matching label like `impact: students`
 
   - type: textarea
-    id: module
+    id: module-and-why
     attributes:
       label: "Module / Outcome"
-      description: "What module or major component are you proposing?"
-      placeholder: "e.g., Student Fee Management System, Course Evaluation Module"
-    validations:
-      required: true
-
-  - type: textarea
-    id: why
-    attributes:
-      label: "Why this matters"
-      description: "What business value or user need does this address?"
-      placeholder: "Explain the strategic importance and expected impact"
-    validations:
-      required: true
-
-  - type: textarea
-    id: scope-in
-    attributes:
-      label: "In Scope"
-      description: "What will be included in this module?"
+      description: "What module or major component are you proposing, and why does it matter?"
       placeholder: |
+        Module/Outcome:
+        Why this matters:
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope"
+      description: "What is in/out of scope, and what dependencies exist?"
+      placeholder: |
+        In scope:
         - Fee structure configuration
         - Payment recording
         - Receipt generation
         - Balance tracking
-    validations:
-      required: true
 
-  - type: textarea
-    id: scope-out
-    attributes:
-      label: "Out of Scope"
-      description: "What will NOT be included (at least initially)?"
-      placeholder: |
+        Out of scope:
         - Integration with external payment gateways
         - Automated reminders
         - Mobile app support
+
+        Dependencies:
+        - User authentication system
+        - Database schema updates
     validations:
       required: true
-
-  - type: dropdown
-    id: impact
-    attributes:
-      label: "Who is affected?"
-      description: "Select the primary group impacted"
-      options:
-        - Students
-        - Staff
-        - HR
-        - Finance
-        - Academics
-        - Other (please specify)
-    validations:
-      required: true
-
-  - type: input
-    id: impact-other
-    attributes:
-      label: "Other impacted group (optional)"
-      description: "Only fill this if you selected Other above"
-      placeholder: "e.g., Library, Admissions"
-    validations:
-      required: false
 
   - type: dropdown
     id: complexity
@@ -95,42 +57,35 @@ body:
       required: true
 
   - type: textarea
-    id: dependencies
+    id: success-criteria
     attributes:
-      label: "Dependencies"
-      description: "What needs to exist before this can be built?"
-      placeholder: "e.g., User authentication system, database schema updates"
-    validations:
-      required: false
-
-  - type: textarea
-    id: related-issues
-    attributes:
-      label: "Related Issues"
-      description: "Link to related issues or sub-tasks"
+      label: "Success criteria (optional)"
+      description: "What must be true to close this epic and how will success be measured?"
       placeholder: |
-        - #123
-        - #456
-    validations:
-      required: false
-
-  - type: textarea
-    id: definition-of-done
-    attributes:
-      label: "Definition of done"
-      description: "Short checklist of what must be true to close this epic"
-      placeholder: |
+        Definition of done:
         - [ ] Key user flows implemented
         - [ ] Data migration complete (if needed)
         - [ ] Documentation updated
+
+        Success metrics:
+        - e.g., 90% of fee transactions processed without errors
+        - Reduced manual data entry by 50%
     validations:
       required: false
 
-  - type: textarea
-    id: success-metrics
+  - type: dropdown
+    id: epic-mood
     attributes:
-      label: "Success Metrics (optional)"
-      description: "How will we measure the success of this module?"
-      placeholder: "e.g., 90% of fee transactions processed without errors, reduced manual data entry by 50%"
+      label: "Epic mood (just for fun)"
+      description: "Pick a vibe for the journey"
+      options:
+        - "Pick the mood"
+        - "🧭 The \"Big Picture\" project"
+        - "🔥 Full \"Kiwatule\" energy (going all out)"
+        - "🎶 The main \"omubala\" (official theme)"
+        - "🏗️ Heavy lifting in progress"
+        - "📖 The vision stands (Hab 2:2)"
+        - "🚀 \"Unstoppable UG\" momentum"
+        - "🏃 \"kadongo kamu Sprint\""
     validations:
-      required: false
+      required: true

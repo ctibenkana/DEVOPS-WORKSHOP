@@ -8,40 +8,16 @@ body:
       value: |
         Thanks for suggesting a new feature! Help us understand what you need.
 
-        **Note:** After creating this issue, you can add additional labels:
-        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
-        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
-        - **Work Style**: solo, pair, or team (filter by typing `work:`)
-        - **Impact**: add the matching label like `impact: students`
-        - **Effort**: small, medium, or large (filter by typing `effort:`)
 
   - type: textarea
-    id: problem
+    id: feature-details
     attributes:
-      label: "What problem are we solving?"
-      description: "Describe the problem or need this feature addresses"
-      placeholder: "e.g., Users need a way to export reports in PDF format"
-    validations:
-      required: true
-
-  - type: textarea
-    id: solution
-    attributes:
-      label: "What should change?"
-      description: "Describe the feature or enhancement you'd like to see"
-      placeholder: "e.g., Add an 'Export to PDF' button on the reports page"
-    validations:
-      required: true
-
-  - type: textarea
-    id: acceptance
-    attributes:
-      label: "How do we know it works?"
-      description: "What are the acceptance criteria? What should work when this is done?"
+      label: "Feature details"
+      description: "What problem are we solving, and what should change?"
       placeholder: |
-        - [ ] Users can click "Export to PDF" button
-        - [ ] PDF is generated with correct data
-        - [ ] Download starts automatically
+        Problem:
+        Proposed change:
+        Benefit:
     validations:
       required: true
 
@@ -53,39 +29,6 @@ body:
       placeholder: "e.g., Reports, Dashboard, Student Records"
     validations:
       required: true
-
-  - type: input
-    id: dependencies
-    attributes:
-      label: "Dependencies (optional)"
-      description: "List related issues or blockers, if any"
-      placeholder: "e.g., #123, #456, waiting on API update"
-    validations:
-      required: false
-
-  - type: dropdown
-    id: impact
-    attributes:
-      label: "Who is affected?"
-      description: "Select the primary group impacted"
-      options:
-        - Students
-        - Staff
-        - HR
-        - Finance
-        - Academics
-        - Other (please specify)
-    validations:
-      required: true
-
-  - type: input
-    id: impact-other
-    attributes:
-      label: "Other impacted group (optional)"
-      description: "Only fill this if you selected Other above"
-      placeholder: "e.g., Library, Admissions"
-    validations:
-      required: false
 
   - type: dropdown
     id: user-impact
@@ -101,11 +44,23 @@ body:
       required: true
 
   - type: textarea
-    id: alternatives
+    id: acceptance
     attributes:
-      label: "Alternative solutions (optional)"
-      description: "Have you considered any alternative approaches?"
-      placeholder: "Describe any alternatives you've thought about"
+      label: "How do we know it works?"
+      description: "What are the acceptance criteria? What should work when this is done?"
+      placeholder: |
+        - [ ] Users can click "Export to PDF" button
+        - [ ] PDF is generated with correct data
+        - [ ] Download starts automatically
+    validations:
+      required: false
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: "Dependencies (optional)"
+      description: "List related issues or blockers, if any"
+      placeholder: "e.g., #123, #456, waiting on API update"
     validations:
       required: false
 
@@ -113,7 +68,25 @@ body:
     id: notes
     attributes:
       label: "Additional notes (optional)"
-      description: "Any other context, mockups, or examples?"
-      placeholder: "Add screenshots, links to similar features, or other references"
+      description: "Any other context, mockups, examples, alternatives, or who is affected?"
+      placeholder: "Add screenshots, affected users/groups, links to similar features, or other references"
     validations:
       required: false
+
+  - type: dropdown
+    id: feature-flavor
+    attributes:
+      label: "Feature flavor (just for fun)"
+      description: "Pick the kind of delight this adds"
+      options:
+        - "Pick the flavor"
+        - "🧂 Adding some \"sauce\" (style/function)"
+        - "🙂 Lowkey making it better"
+        - "🍅 Adding some \"nyanya mbisi\" (freshness)"
+        - "🔥 People will love this"
+        - "⚡ Saves time kabisa"
+        - "✨ Fresh spice (sparkly idea)"
+        - "📖 Light on the path (Ps 119:105)"
+        - "🎧 Joshua Baraka vibes"
+    validations:
+      required: true
