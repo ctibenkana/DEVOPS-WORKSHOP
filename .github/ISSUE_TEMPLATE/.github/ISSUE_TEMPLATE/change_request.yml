@@ -1,34 +1,32 @@
 name: "📝 Change Request"
-description: "Request a tracked change for the MIS UI"
+description: "Request a tracked change for this project"
 title: "[Change]: "
 labels: ["type: change-request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form to request changes for the MIS UI (alpha or production).
+        Use this form to request changes for this project (production).
 
-        **Note:** After creating this issue, you can add additional labels:
-        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
-        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
-        - **Work Style**: solo, pair, or team (filter by typing `work:`)
-        - **Impact**: add the matching label like `impact: students`
 
   - type: input
-    id: requester-name
+    id: requester-details
     attributes:
-      label: "Requester name"
-      description: "Who is making this request?"
-      placeholder: "e.g., John Doe"
+      label: "Requester details"
+      description: "Who is making this request and which campus?"
+      placeholder: "e.g., DOSA, Main Campus"
     validations:
       required: true
 
-  - type: input
-    id: requester-campus
+  - type: textarea
+    id: change-details
     attributes:
-      label: "Campus"
-      description: "Which campus is this request for?"
-      placeholder: "e.g., Mukono"
+      label: "Change details"
+      description: "Why is this change needed and what should happen?"
+      placeholder: |
+        Problem:
+        Proposed change:
+        Benefit:
     validations:
       required: true
 
@@ -44,75 +42,11 @@ body:
     validations:
       required: true
 
-  - type: dropdown
-    id: impact
-    attributes:
-      label: "Who is affected?"
-      description: "Select the primary group impacted"
-      options:
-        - Students
-        - Staff
-        - HR
-        - Finance
-        - Academics
-        - Other (please specify)
-    validations:
-      required: true
-
-  - type: input
-    id: impact-other
-    attributes:
-      label: "Other impacted group (optional)"
-      description: "Only fill this if you selected Other above"
-      placeholder: "e.g., Library, Admissions"
-    validations:
-      required: false
-
-  - type: input
-    id: submitted-date
-    attributes:
-      label: "Date submitted"
-      description: "When was this change submitted?"
-      placeholder: "YYYY-MM-DD"
-    validations:
-      required: true
-
-  - type: textarea
-    id: reason
-    attributes:
-      label: "Reason for change"
-      description: "Why is this change needed?"
-      placeholder: "A clear and concise reason for the request"
-    validations:
-      required: true
-
-  - type: textarea
-    id: desired-solution
-    attributes:
-      label: "Describe the solution you'd like"
-      description: "What should happen or change?"
-      placeholder: "A clear and concise description of the requested change"
-    validations:
-      required: true
-
-  - type: dropdown
-    id: priority
-    attributes:
-      label: "Priority"
-      description: "How urgent is this change?"
-      options:
-        - Low
-        - Medium
-        - High
-        - Critical
-    validations:
-      required: true
-
   - type: input
     id: required-date
     attributes:
-      label: "Date required"
-      description: "When is this change needed by?"
+      label: "Target date (optional)"
+      description: "If there is a deadline, when is this change needed by?"
       placeholder: "YYYY-MM-DD"
     validations:
       required: false
@@ -125,3 +59,19 @@ body:
       placeholder: "Screenshots, references, or extra details"
     validations:
       required: false
+
+  - type: dropdown
+    id: change-energy
+    attributes:
+      label: "Change energy (just for fun)"
+      description: "Pick the pace that feels right"
+      options:
+        - "Pick the energy"
+        - "🌿 Fresh \"nyanya mbisi\" (new) perspective"
+        - "🧪 Just a quick \"ka-tweak\" for the plot"
+        - "✨ Polishing the vibe"
+        - "📖 Commit the plan (Prov 16:3)"
+        - "🏍️ Boda-boda sprint"
+        - "🚶 Steady campus pace"
+    validations:
+      required: true
