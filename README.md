@@ -14,23 +14,27 @@ By the end of this workshop, you will:
 
 ## 📚 Course Structure
 
-This workshop is organized into 8 modules, following a progressive learning path:
+This workshop is organized into 8 modules, following a progressive learning path. **Each module is in its own Git branch** to provide an isolated learning environment.
 
-### [Module 00: Setup](./00-setup/)
+### Module 00: Setup (Branch: `00-setup`)
 Get your development environment ready and familiarize yourself with workshop tools.
 - Environment setup
 - Tool installation
 - Account creation
 - Workshop orientation
 
-### [Module 01: DevOps Foundations](./01-devops-foundations/)
+**Switch to module**: `git checkout 00-setup`
+
+### Module 01: DevOps Foundations (Branch: `01-devops-foundations`)
 Learn the core principles, culture, and practices that define DevOps.
 - DevOps philosophy and culture
 - CI/CD overview
 - Infrastructure as Code concepts
 - Collaboration practices
 
-### [Module 02: Git, GitHub & Pull Requests](./02-git-github-prs/)
+**Switch to module**: `git checkout 01-devops-foundations`
+
+### Module 02: Git, GitHub & Pull Requests (Branch: `02-git-github-prs`)
 Master version control and collaborative development workflows.
 - Git fundamentals
 - Branching strategies
@@ -39,7 +43,9 @@ Master version control and collaborative development workflows.
 
 📖 **Cheatsheet**: [Git Commands](./cheatsheets/git-commands.md)
 
-### [Module 03: Docker & Container Registry](./03-docker-registry/)
+**Switch to module**: `git checkout 02-git-github-prs`
+
+### Module 03: Docker & Container Registry (Branch: `03-docker-registry`)
 Learn containerization and container management.
 - Docker fundamentals
 - Writing optimized Dockerfiles
@@ -50,7 +56,9 @@ Learn containerization and container management.
 - [Docker Commands Cheatsheet](./cheatsheets/docker-commands.md)
 - [Dockerfile Starter Template](./templates/dockerfile-starter)
 
-### [Module 04: Continuous Integration with GitHub Actions](./04-ci-github-actions/)
+**Switch to module**: `git checkout 03-docker-registry`
+
+### Module 04: Continuous Integration with GitHub Actions (Branch: `04-ci-github-actions`)
 Build automated CI pipelines using GitHub Actions.
 - GitHub Actions fundamentals
 - Workflow syntax and triggers
@@ -59,7 +67,9 @@ Build automated CI pipelines using GitHub Actions.
 
 📖 **Template**: [GitHub Actions Workflow Starter](./templates/workflow-starter.yml)
 
-### [Module 05: Continuous Delivery with Jenkins & Portainer](./05-cd-jenkins-portainer/)
+**Switch to module**: `git checkout 04-ci-github-actions`
+
+### Module 05: Continuous Delivery with Jenkins & Portainer (Branch: `05-cd-jenkins-portainer`)
 Implement continuous delivery and deployment automation.
 - Jenkins pipeline creation
 - Deployment automation
@@ -68,7 +78,9 @@ Implement continuous delivery and deployment automation.
 
 📖 **Template**: [Jenkinsfile Starter](./templates/Jenkinsfile-starter)
 
-### [Module 06: Monitoring & On-Call](./06-monitoring-oncall/)
+**Switch to module**: `git checkout 05-cd-jenkins-portainer`
+
+### Module 06: Monitoring & On-Call (Branch: `06-monitoring-oncall`)
 Set up monitoring, alerting, and incident response practices.
 - Monitoring fundamentals
 - Alerting best practices
@@ -80,7 +92,9 @@ Set up monitoring, alerting, and incident response practices.
 - [Runbook Template](./templates/runbook-template.md)
 - [Postmortem Template](./templates/postmortem-template.md)
 
-### [Module 07: Capstone Project](./07-capstone/)
+**Switch to module**: `git checkout 06-monitoring-oncall`
+
+### Module 07: Capstone Project (Branch: `07-capstone`)
 Apply everything you've learned in a comprehensive end-to-end project.
 - Complete CI/CD pipeline
 - Containerized application
@@ -89,18 +103,15 @@ Apply everything you've learned in a comprehensive end-to-end project.
 
 📖 **Template**: [Presentation Template](./templates/presentation-template.md)
 
+**Switch to module**: `git checkout 07-capstone`
+
 ## 🛠️ Repository Structure
 
+### Main Branch
+The main branch contains shared resources accessible from all modules:
+
 ```
-DEVOPS-WORKSHOP/
-├── 00-setup/                    # Module 0: Setup and prerequisites
-├── 01-devops-foundations/       # Module 1: DevOps principles
-├── 02-git-github-prs/          # Module 2: Version control
-├── 03-docker-registry/         # Module 3: Containerization
-├── 04-ci-github-actions/       # Module 4: Continuous Integration
-├── 05-cd-jenkins-portainer/    # Module 5: Continuous Delivery
-├── 06-monitoring-oncall/       # Module 6: Monitoring & incidents
-├── 07-capstone/                # Module 7: Final project
+DEVOPS-WORKSHOP/ (main branch)
 ├── templates/                  # Reusable templates
 │   ├── dockerfile-starter      # Docker template
 │   ├── workflow-starter.yml    # GitHub Actions template
@@ -122,22 +133,34 @@ DEVOPS-WORKSHOP/
     └── CODEOWNERS
 ```
 
+### Module Branches
+Each module has its own dedicated branch:
+- `00-setup` - Module 0: Setup and prerequisites
+- `01-devops-foundations` - Module 1: DevOps principles
+- `02-git-github-prs` - Module 2: Version control
+- `03-docker-registry` - Module 3: Containerization
+- `04-ci-github-actions` - Module 4: Continuous Integration
+- `05-cd-jenkins-portainer` - Module 5: Continuous Delivery
+- `06-monitoring-oncall` - Module 6: Monitoring & incidents
+- `07-capstone` - Module 7: Final project
+
 ## 📖 How to Use This Repository
 
 ### For Learners
 
-1. **Sequential Learning**: Progress through modules 00-07 in order
-2. **Hands-on Practice**: Each module contains practical exercises
-3. **Use Templates**: Leverage the starter templates for your projects
-4. **Reference Cheatsheets**: Keep cheatsheets handy while working
-5. **Submit PRs**: Practice the workflow by submitting pull requests
-6. **Complete Capstone**: Apply all concepts in the final project
+1. **Sequential Learning**: Progress through module branches 00-07 in order
+2. **Branch Navigation**: Switch between module branches using `git checkout <branch-name>`
+3. **Hands-on Practice**: Each module branch contains practical exercises
+4. **Use Templates**: Access templates from the main branch or any module branch
+5. **Reference Cheatsheets**: Keep cheatsheets handy while working
+6. **Submit PRs**: Practice the workflow by submitting pull requests
+7. **Complete Capstone**: Apply all concepts in the final project (branch `07-capstone`)
 
 ### For Instructors
 
-1. **Module Structure**: Each module has its own README with learning objectives
-2. **Customization**: Adapt module content to your audience needs
-3. **Templates**: Provide templates to students to reduce friction
+1. **Module Branches**: Each module has its own branch with learning objectives
+2. **Customization**: Adapt module content on each branch to your audience needs
+3. **Templates**: Provide templates to students to reduce friction (available on main branch)
 4. **Assessment**: Use the capstone project for comprehensive evaluation
 5. **Issue Templates**: Use GitHub issues for assignments and discussions
 
@@ -163,27 +186,37 @@ Before starting the workshop, ensure you have:
 
 ### Quick Start
 
-1. **Fork this repository** (if external contributor)
+1. **Clone this repository**
    ```bash
-   # Or clone directly if you have access
    git clone https://github.com/Uganda-Christian-University/DEVOPS-WORKSHOP.git
    cd DEVOPS-WORKSHOP
    ```
 
-2. **Start with Module 00**
+2. **View available module branches**
    ```bash
-   cd 00-setup
-   # Follow the README instructions
+   git branch -r | grep -E '(00|01|02|03|04|05|06|07)-'
    ```
 
-3. **Use templates as you progress**
+3. **Start with Module 00**
    ```bash
-   # Copy templates to your working directory
+   git checkout 00-setup
+   # Follow the README instructions in this branch
+   ```
+
+4. **Access templates from any branch**
+   ```bash
+   # Templates are available on all branches
    cp templates/dockerfile-starter my-app/Dockerfile
    ```
 
-4. **Submit pull requests for review**
-   - Create a feature branch
+5. **Move to the next module**
+   ```bash
+   git checkout 01-devops-foundations
+   # Continue your learning journey
+   ```
+
+6. **Submit pull requests for review**
+   - Create a feature branch from the module branch you're working on
    - Make your changes
    - Submit PR using the PR template
    - Address review feedback
@@ -259,16 +292,16 @@ Quick reference guides in the [`/cheatsheets`](./cheatsheets/) directory:
 
 ## 📊 Progress Tracking
 
-Track your progress through the workshop:
+Track your progress through the workshop by checking out each module branch:
 
-- [ ] Module 00: Setup completed
-- [ ] Module 01: DevOps Foundations completed
-- [ ] Module 02: Git & GitHub completed
-- [ ] Module 03: Docker completed
-- [ ] Module 04: GitHub Actions completed
-- [ ] Module 05: Jenkins & Portainer completed
-- [ ] Module 06: Monitoring & On-Call completed
-- [ ] Module 07: Capstone completed
+- [ ] Module 00: Setup completed (`git checkout 00-setup`)
+- [ ] Module 01: DevOps Foundations completed (`git checkout 01-devops-foundations`)
+- [ ] Module 02: Git & GitHub completed (`git checkout 02-git-github-prs`)
+- [ ] Module 03: Docker completed (`git checkout 03-docker-registry`)
+- [ ] Module 04: GitHub Actions completed (`git checkout 04-ci-github-actions`)
+- [ ] Module 05: Jenkins & Portainer completed (`git checkout 05-cd-jenkins-portainer`)
+- [ ] Module 06: Monitoring & On-Call completed (`git checkout 06-monitoring-oncall`)
+- [ ] Module 07: Capstone completed (`git checkout 07-capstone`)
 
 ## 🏆 Certificate
 
@@ -292,7 +325,7 @@ Special thanks to all contributors who have helped improve this workshop.
 
 ## Quick Links
 
-- [Setup Guide](./00-setup/)
+### Main Branch Resources
 - [Git Cheatsheet](./cheatsheets/git-commands.md)
 - [Docker Cheatsheet](./cheatsheets/docker-commands.md)
 - [On-Call Guide](./cheatsheets/oncall-first-10-minutes.md)
@@ -300,6 +333,17 @@ Special thanks to all contributors who have helped improve this workshop.
 - [Issue Templates](./.github/ISSUE_TEMPLATE/)
 - [PR Template](./.github/PULL_REQUEST_TEMPLATE.md)
 
+### Module Branches
+Switch to any module branch to access its content:
+- `git checkout 00-setup` - Setup Guide
+- `git checkout 01-devops-foundations` - DevOps Foundations
+- `git checkout 02-git-github-prs` - Git & GitHub
+- `git checkout 03-docker-registry` - Docker & Registry
+- `git checkout 04-ci-github-actions` - GitHub Actions CI
+- `git checkout 05-cd-jenkins-portainer` - Jenkins & Portainer CD
+- `git checkout 06-monitoring-oncall` - Monitoring & On-Call
+- `git checkout 07-capstone` - Capstone Project
+
 ---
 
-**Ready to start?** Head to [Module 00: Setup](./00-setup/) to begin your DevOps journey! 🚀
+**Ready to start?** Switch to the first module with `git checkout 00-setup` to begin your DevOps journey! 🚀
