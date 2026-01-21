@@ -1,0 +1,26 @@
+# CODEOWNERS - Code ownership and review requirements
+# Documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+# These owners will be requested for review when someone opens a pull request
+* @Uganda-Christian-University/devops-team
+
+# GitHub configuration and workflows
+/.github/ @Uganda-Christian-University/devops-leads
+
+# Templates and cheatsheets - require review from leads
+/templates/ @Uganda-Christian-University/devops-leads
+/cheatsheets/ @Uganda-Christian-University/devops-leads
+
+# Module-specific owners (customize as needed)
+/00-setup/ @Uganda-Christian-University/devops-leads
+/01-devops-foundations/ @Uganda-Christian-University/devops-leads
+/02-git-github-prs/ @Uganda-Christian-University/devops-leads
+/03-docker-registry/ @Uganda-Christian-University/devops-leads
+/04-ci-github-actions/ @Uganda-Christian-University/devops-leads
+/05-cd-jenkins-portainer/ @Uganda-Christian-University/devops-leads
+/06-monitoring-oncall/ @Uganda-Christian-University/devops-leads
+/07-capstone/ @Uganda-Christian-University/devops-leads
+
+# Documentation
+*.md @Uganda-Christian-University/devops-leads
