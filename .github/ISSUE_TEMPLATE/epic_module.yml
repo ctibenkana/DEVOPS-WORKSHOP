@@ -1,0 +1,136 @@
+name: "📦 Epic (Module-Level)"
+description: "Propose a new module or major component"
+title: "[Epic]: "
+labels: ["type: module"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for large, complex features that span multiple smaller issues.
+
+        **Note:** After creating this issue, you can add additional labels:
+        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
+        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
+        - **Work Style**: solo, pair, or team (filter by typing `work:`)
+        - **Impact**: add the matching label like `impact: students`
+
+  - type: textarea
+    id: module
+    attributes:
+      label: "Module / Outcome"
+      description: "What module or major component are you proposing?"
+      placeholder: "e.g., Student Fee Management System, Course Evaluation Module"
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: "Why this matters"
+      description: "What business value or user need does this address?"
+      placeholder: "Explain the strategic importance and expected impact"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope-in
+    attributes:
+      label: "In Scope"
+      description: "What will be included in this module?"
+      placeholder: |
+        - Fee structure configuration
+        - Payment recording
+        - Receipt generation
+        - Balance tracking
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope-out
+    attributes:
+      label: "Out of Scope"
+      description: "What will NOT be included (at least initially)?"
+      placeholder: |
+        - Integration with external payment gateways
+        - Automated reminders
+        - Mobile app support
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Who is affected?"
+      description: "Select the primary group impacted"
+      options:
+        - Students
+        - Staff
+        - HR
+        - Finance
+        - Academics
+        - Other (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: impact-other
+    attributes:
+      label: "Other impacted group (optional)"
+      description: "Only fill this if you selected Other above"
+      placeholder: "e.g., Library, Admissions"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: complexity
+    attributes:
+      label: "Estimated Complexity"
+      description: "How complex is this module?"
+      options:
+        - Small (1-2 weeks, 1-2 developers)
+        - Medium (2-4 weeks, 2-3 developers)
+        - Large (1-2 months, team effort)
+        - Extra Large (2+ months, multiple teams)
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: "What needs to exist before this can be built?"
+      placeholder: "e.g., User authentication system, database schema updates"
+    validations:
+      required: false
+
+  - type: textarea
+    id: related-issues
+    attributes:
+      label: "Related Issues"
+      description: "Link to related issues or sub-tasks"
+      placeholder: |
+        - #123
+        - #456
+    validations:
+      required: false
+
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: "Definition of done"
+      description: "Short checklist of what must be true to close this epic"
+      placeholder: |
+        - [ ] Key user flows implemented
+        - [ ] Data migration complete (if needed)
+        - [ ] Documentation updated
+    validations:
+      required: false
+
+  - type: textarea
+    id: success-metrics
+    attributes:
+      label: "Success Metrics (optional)"
+      description: "How will we measure the success of this module?"
+      placeholder: "e.g., 90% of fee transactions processed without errors, reduced manual data entry by 50%"
+    validations:
+      required: false

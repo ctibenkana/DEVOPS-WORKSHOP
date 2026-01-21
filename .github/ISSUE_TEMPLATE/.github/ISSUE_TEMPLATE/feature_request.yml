@@ -1,0 +1,119 @@
+name: "✨ Feature Request"
+description: "Suggest a new feature or enhancement"
+title: "[Feature]: "
+labels: ["type: feature"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new feature! Help us understand what you need.
+
+        **Note:** After creating this issue, you can add additional labels:
+        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
+        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
+        - **Work Style**: solo, pair, or team (filter by typing `work:`)
+        - **Impact**: add the matching label like `impact: students`
+        - **Effort**: small, medium, or large (filter by typing `effort:`)
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What problem are we solving?"
+      description: "Describe the problem or need this feature addresses"
+      placeholder: "e.g., Users need a way to export reports in PDF format"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: "What should change?"
+      description: "Describe the feature or enhancement you'd like to see"
+      placeholder: "e.g., Add an 'Export to PDF' button on the reports page"
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: "How do we know it works?"
+      description: "What are the acceptance criteria? What should work when this is done?"
+      placeholder: |
+        - [ ] Users can click "Export to PDF" button
+        - [ ] PDF is generated with correct data
+        - [ ] Download starts automatically
+    validations:
+      required: true
+
+  - type: input
+    id: modules
+    attributes:
+      label: "Affected module(s)"
+      description: "Which parts of the system will this affect?"
+      placeholder: "e.g., Reports, Dashboard, Student Records"
+    validations:
+      required: true
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: "Dependencies (optional)"
+      description: "List related issues or blockers, if any"
+      placeholder: "e.g., #123, #456, waiting on API update"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Who is affected?"
+      description: "Select the primary group impacted"
+      options:
+        - Students
+        - Staff
+        - HR
+        - Finance
+        - Academics
+        - Other (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: impact-other
+    attributes:
+      label: "Other impacted group (optional)"
+      description: "Only fill this if you selected Other above"
+      placeholder: "e.g., Library, Admissions"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: user-impact
+    attributes:
+      label: "User Impact"
+      description: "How many users will benefit from this?"
+      options:
+        - Low (Few users, nice to have)
+        - Medium (Moderate number of users)
+        - High (Many users, frequently needed)
+        - Critical (All users, essential functionality)
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternative solutions (optional)"
+      description: "Have you considered any alternative approaches?"
+      placeholder: "Describe any alternatives you've thought about"
+    validations:
+      required: false
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Additional notes (optional)"
+      description: "Any other context, mockups, or examples?"
+      placeholder: "Add screenshots, links to similar features, or other references"
+    validations:
+      required: false

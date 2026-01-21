@@ -1,0 +1,137 @@
+name: "🚀 Improvement"
+description: "Enhance existing functionality"
+title: "[Improvement]: "
+labels: ["type: improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Suggest an improvement to existing features or code.
+
+        **Note:** After creating this issue, you can add additional labels:
+        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
+        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
+        - **Work Style**: solo, pair, or team (filter by typing `work:`)
+        - **Impact**: add the matching label like `impact: students`
+        - **Effort**: small, medium, or large (filter by typing `effort:`)
+
+  - type: textarea
+    id: current-state
+    attributes:
+      label: "Current State"
+      description: "What currently exists that needs improvement?"
+      placeholder: "Describe the current functionality or code"
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: "Proposed Improvement"
+      description: "What specific improvement are you suggesting?"
+      placeholder: "Describe how it should be improved"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: improvement-type
+    attributes:
+      label: "Type of Improvement"
+      description: "What kind of improvement is this?"
+      options:
+        - Performance (Speed, efficiency)
+        - UX/UI (User experience, design)
+        - Code Quality (Refactoring, maintainability)
+        - Accessibility (A11y improvements)
+        - Security (Security enhancements)
+        - Documentation (Better docs or comments)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: benefits
+    attributes:
+      label: "Expected Benefits"
+      description: "What improvements will this bring?"
+      placeholder: |
+        - Faster page load times
+        - Better user experience
+        - Easier to maintain
+    validations:
+      required: true
+
+  - type: input
+    id: affected-areas
+    attributes:
+      label: "Affected Areas"
+      description: "Which parts of the system will be affected?"
+      placeholder: "e.g., Dashboard, API, Database queries"
+    validations:
+      required: true
+
+  - type: input
+    id: dependencies
+    attributes:
+      label: "Dependencies (optional)"
+      description: "List related issues or blockers, if any"
+      placeholder: "e.g., #123, #456, waiting on API update"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Who is affected?"
+      description: "Select the primary group impacted"
+      options:
+        - Students
+        - Staff
+        - HR
+        - Finance
+        - Academics
+        - Other (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: impact-other
+    attributes:
+      label: "Other impacted group (optional)"
+      description: "Only fill this if you selected Other above"
+      placeholder: "e.g., Library, Admissions"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: effort
+    attributes:
+      label: "Estimated Effort"
+      description: "How much work is this likely to be?"
+      options:
+        - Small (Few hours)
+        - Medium (1-2 days)
+        - Large (3-5 days)
+    validations:
+      required: false
+
+  - type: textarea
+    id: definition-of-done
+    attributes:
+      label: "Definition of done"
+      description: "Short checklist of what must be true to close this improvement"
+      placeholder: |
+        - [ ] Improvement implemented
+        - [ ] No regressions observed
+        - [ ] Notes updated (if needed)
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional Context (optional)"
+      description: "Any benchmarks, examples, or references?"
+      placeholder: "Links to similar implementations, performance metrics, etc."
+    validations:
+      required: false

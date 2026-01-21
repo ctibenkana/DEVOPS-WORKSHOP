@@ -1,0 +1,127 @@
+name: "📝 Change Request"
+description: "Request a tracked change for the MIS UI"
+title: "[Change]: "
+labels: ["type: change-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to request changes for the MIS UI (alpha or production).
+
+        **Note:** After creating this issue, you can add additional labels:
+        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
+        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
+        - **Work Style**: solo, pair, or team (filter by typing `work:`)
+        - **Impact**: add the matching label like `impact: students`
+
+  - type: input
+    id: requester-name
+    attributes:
+      label: "Requester name"
+      description: "Who is making this request?"
+      placeholder: "e.g., John Doe"
+    validations:
+      required: true
+
+  - type: input
+    id: requester-campus
+    attributes:
+      label: "Campus"
+      description: "Which campus is this request for?"
+      placeholder: "e.g., Mukono"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change-type
+    attributes:
+      label: "Type of change"
+      description: "What category best describes this request?"
+      options:
+        - Enhancement
+        - Defect/Error
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Who is affected?"
+      description: "Select the primary group impacted"
+      options:
+        - Students
+        - Staff
+        - HR
+        - Finance
+        - Academics
+        - Other (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: impact-other
+    attributes:
+      label: "Other impacted group (optional)"
+      description: "Only fill this if you selected Other above"
+      placeholder: "e.g., Library, Admissions"
+    validations:
+      required: false
+
+  - type: input
+    id: submitted-date
+    attributes:
+      label: "Date submitted"
+      description: "When was this change submitted?"
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason for change"
+      description: "Why is this change needed?"
+      placeholder: "A clear and concise reason for the request"
+    validations:
+      required: true
+
+  - type: textarea
+    id: desired-solution
+    attributes:
+      label: "Describe the solution you'd like"
+      description: "What should happen or change?"
+      placeholder: "A clear and concise description of the requested change"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "Priority"
+      description: "How urgent is this change?"
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: input
+    id: required-date
+    attributes:
+      label: "Date required"
+      description: "When is this change needed by?"
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional context (optional)"
+      description: "Add any other context or screenshots about the change request"
+      placeholder: "Screenshots, references, or extra details"
+    validations:
+      required: false

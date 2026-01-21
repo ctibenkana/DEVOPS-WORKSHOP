@@ -1,0 +1,150 @@
+name: "🐛 Bug Report"
+description: "Report a bug or broken functionality"
+title: "[Bug]: "
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this bug! Please fill out the information below to help us fix it quickly.
+
+        **Note:** After creating this issue, you can add additional labels:
+        - **Priority**: critical, high, medium, or low (filter by typing `priority:`)
+        - **Status**: needs-triage, needs-info, in-progress, blocked, help-wanted (filter by typing `status:`)
+        - **Work Style**: solo, pair, or team (filter by typing `work:`)
+        - **Impact**: add the matching label like `impact: students`
+
+  - type: textarea
+    id: what-broken
+    attributes:
+      label: "What is broken?"
+      description: "A clear description of what's not working"
+      placeholder: "e.g., Login button doesn't respond when clicked"
+    validations:
+      required: true
+
+  - type: input
+    id: module
+    attributes:
+      label: "Module/Component"
+      description: "Which part of the system is affected?"
+      placeholder: "e.g., Student Registration, Dashboard, Authentication"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Where does it happen?"
+      description: "Select the environment where the bug occurs"
+      options:
+        - Development
+        - Production
+        - Both
+    validations:
+      required: true
+
+  - type: dropdown
+    id: impact
+    attributes:
+      label: "Who is affected?"
+      description: "Select the primary group impacted"
+      options:
+        - Students
+        - Staff
+        - HR
+        - Finance
+        - Academics
+        - Other (please specify)
+    validations:
+      required: true
+
+  - type: input
+    id: impact-other
+    attributes:
+      label: "Other impacted group (optional)"
+      description: "Only fill this if you selected Other above"
+      placeholder: "e.g., Library, Admissions"
+    validations:
+      required: false
+
+  - type: input
+    id: source-reference
+    attributes:
+      label: "Source reference (optional)"
+      description: "If known, add a branch name, commit SHA, or release tag"
+      placeholder: "e.g., main, feature/fees-ui, a1b2c3d"
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected behavior"
+      description: "What should happen?"
+      placeholder: "Describe what you expected to happen"
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "Actual behavior"
+      description: "What actually happens?"
+      placeholder: "Describe what actually happens instead"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Severity"
+      description: "How severe is this bug?"
+      options:
+        - Low (Minor inconvenience, workaround exists)
+        - Medium (Affects functionality but not critical)
+        - High (Blocks important workflows)
+        - Critical (System down or major functionality broken)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: "Reproducibility"
+      description: "How often does this happen?"
+      options:
+        - Always
+        - Sometimes
+        - Rare
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: regression
+    attributes:
+      label: "Regression?"
+      description: "Select if this used to work and recently broke"
+      options:
+        - label: "Yes, this is a regression"
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce (optional)"
+      description: "How can we reproduce this bug?"
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "Additional context (optional)"
+      description: "Add screenshots, error messages, or any other relevant information"
+      placeholder: "Paste screenshots or additional details here"
+    validations:
+      required: false
