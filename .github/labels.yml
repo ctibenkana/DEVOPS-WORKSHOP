@@ -1,0 +1,150 @@
+# GitHub Labels Configuration
+# This file defines the standard labels for this repository
+# Use with github-label-sync or similar tools
+
+# Work Type Labels
+- name: "type: module"
+  color: "1f6feb"
+  description: "New module or major component"
+
+- name: "type: feature"
+  color: "1f6feb"
+  description: "New functionality within existing modules"
+
+- name: "type: bug"
+  color: "d73a4a"
+  description: "Something broken that needs fixing"
+
+- name: "type: improvement"
+  color: "0e8a16"
+  description: "Enhancement to existing functionality"
+
+- name: "type: change-request"
+  color: "f9d0c4"
+  description: "Tracked change request"
+
+# Priority Labels
+- name: "priority: high"
+  color: "b60205"
+  description: "Urgent or blocking"
+
+- name: "priority: medium"
+  color: "fbca04"
+  description: "Important but not blocking"
+
+- name: "priority: low"
+  color: "c2e0c6"
+  description: "Nice to have"
+
+- name: "priority: critical"
+  color: "7a0000"
+  description: "Highest urgency or system-wide impact"
+
+# Status Labels
+- name: "status: blocked"
+  color: "5319e7"
+  description: "Waiting on something external"
+
+- name: "status: help-wanted"
+  color: "0052cc"
+  description: "Need collaboration or input"
+
+- name: "status: needs-triage"
+  color: "fef2c0"
+  description: "New issue awaiting initial review"
+
+- name: "status: needs-info"
+  color: "d4c5f9"
+  description: "Missing details from reporter"
+
+- name: "status: in-progress"
+  color: "0e8a16"
+  description: "Currently being worked on"
+
+# Effort Labels
+- name: "effort: small"
+  color: "91ca55"
+  description: "Few hours"
+
+- name: "effort: medium"
+  color: "fbca04"
+  description: "1-2 days"
+
+- name: "effort: large"
+  color: "d93f0b"
+  description: "3+ days"
+
+# Impact Labels
+- name: "impact: students"
+  color: "c2e0c6"
+  description: "Primarily impacts students"
+
+- name: "impact: staff"
+  color: "c2e0c6"
+  description: "Primarily impacts staff"
+
+- name: "impact: hr"
+  color: "c2e0c6"
+  description: "Primarily impacts HR"
+
+- name: "impact: finance"
+  color: "c2e0c6"
+  description: "Primarily impacts finance"
+
+- name: "impact: academics"
+  color: "c2e0c6"
+  description: "Primarily impacts academics"
+
+- name: "impact: other"
+  color: "c2e0c6"
+  description: "Impacts other groups"
+
+# Area Labels
+- name: "area: hr"
+  color: "1d76db"
+  description: "HR domain"
+
+- name: "area: finance"
+  color: "1d76db"
+  description: "Finance domain"
+
+- name: "area: dosa"
+  color: "1d76db"
+  description: "DOSA domain"
+
+- name: "area: academics"
+  color: "1d76db"
+  description: "Academics domain"
+
+- name: "area: guest-house"
+  color: "1d76db"
+  description: "Guest House domain"
+
+- name: "area: dentistry"
+  color: "1d76db"
+  description: "Dentistry domain"
+
+- name: "area: library"
+  color: "1d76db"
+  description: "Library domain"
+
+- name: "area: e-learning"
+  color: "1d76db"
+  description: "E-Learning domain"
+
+- name: "area: other"
+  color: "1d76db"
+  description: "Other domain"
+
+# Work Style Labels
+- name: "work: solo"
+  color: "aaaaaa"
+  description: "Solo work"
+
+- name: "work: pair"
+  color: "aaaaaa"
+  description: "Pair programming"
+
+- name: "work: team"
+  color: "aaaaaa"
+  description: "Team effort"
