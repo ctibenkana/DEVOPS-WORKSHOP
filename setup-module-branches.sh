@@ -10,10 +10,34 @@ set -e
 echo "Creating module branches for DevOps Workshop..."
 echo "================================================"
 
-current_branch=$(git branch --show-current)
+BASE_BRANCH="${BASE_BRANCH:-copilot/setup-workshop-repo-structure}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-echo "Current branch: $current_branch"
+echo "Base branch: $BASE_BRANCH"
 echo "Script directory: $SCRIPT_DIR"
+echo ""
+
+if ! git show-ref --verify --quiet "refs/heads/$BASE_BRANCH"; then
+    echo "Base branch $BASE_BRANCH not found locally. Fetching from origin..."
+    git fetch origin "$BASE_BRANCH":"$BASE_BRANCH"
+fi
+
+echo "Checking out base branch $BASE_BRANCH for branch creation..."
+git checkout "$BASE_BRANCH"
+echo ""
+
+# ================================================
+# FETCH simple-api ONCE from base branch
+# ================================================
+echo "Fetching simple-api from $BASE_BRANCH..."
+git checkout "$BASE_BRANCH" -- simple-api 2>/dev/null || true
+SIMPLE_API_TEMP="/tmp/devops-workshop-simple-api-$$"
+if [ -d "simple-api" ]; then
+    mkdir -p "$SIMPLE_API_TEMP"
+    cp -r simple-api/* "$SIMPLE_API_TEMP/"
+    echo "✓ simple-api cached to temp: $SIMPLE_API_TEMP"
+else
+    echo "⚠ simple-api not found in base branch"
+fi
 echo ""
 
 # ================================================
@@ -39,7 +63,7 @@ create_module_00() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 00: Setup
@@ -106,7 +130,7 @@ SCRIPT
     git commit -m "Initialize 00-setup with verification script"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -117,7 +141,7 @@ create_module_01() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 01: DevOps Foundations
@@ -150,7 +174,7 @@ EOF
     git commit -m "Initialize 01-devops-foundations"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -161,7 +185,7 @@ create_module_02() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 02: Git, GitHub & Pull Requests
@@ -193,7 +217,7 @@ EOF
     git commit -m "Initialize 02-git-github-prs"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -204,7 +228,7 @@ create_module_03() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 03: Docker & Container Registry
@@ -232,9 +256,9 @@ Build, run, and push container images for simple-api.
 Next module: `git checkout 04-ci-github-actions`
 EOF
 
-    # Copy simple-api
-    if [ -d "$SCRIPT_DIR/simple-api" ]; then
-        cp -r "$SCRIPT_DIR/simple-api" .
+    # Copy simple-api from temp cache
+    if [ -d "$SIMPLE_API_TEMP" ]; then
+        cp -r "$SIMPLE_API_TEMP" simple-api
     fi
 
     git add MODULE_README.md
@@ -242,7 +266,7 @@ EOF
     git commit -m "Initialize 03-docker-registry with simple-api"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -253,7 +277,7 @@ create_module_04() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 04: CI with GitHub Actions
@@ -281,8 +305,8 @@ Build automated CI pipelines that test and build on every push.
 Next module: `git checkout 05-cd-jenkins-portainer`
 EOF
 
-    if [ -d "$SCRIPT_DIR/simple-api" ]; then
-        cp -r "$SCRIPT_DIR/simple-api" .
+    if [ -d "$SIMPLE_API_TEMP" ]; then
+        cp -r "$SIMPLE_API_TEMP" simple-api
     fi
 
     git add MODULE_README.md
@@ -290,7 +314,7 @@ EOF
     git commit -m "Initialize 04-ci-github-actions"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -301,7 +325,7 @@ create_module_05() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 05: CD with Jenkins & Portainer
@@ -329,8 +353,8 @@ Deploy applications using Jenkins pipelines and Portainer.
 Next module: `git checkout 06-monitoring-oncall`
 EOF
 
-    if [ -d "$SCRIPT_DIR/simple-api" ]; then
-        cp -r "$SCRIPT_DIR/simple-api" .
+    if [ -d "$SIMPLE_API_TEMP" ]; then
+        cp -r "$SIMPLE_API_TEMP" simple-api
     fi
 
     git add MODULE_README.md
@@ -338,7 +362,7 @@ EOF
     git commit -m "Initialize 05-cd-jenkins-portainer"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -349,7 +373,7 @@ create_module_06() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 06: Monitoring & On-Call
@@ -380,8 +404,8 @@ Set up monitoring, alerting, and incident response.
 Next module: `git checkout 07-capstone`
 EOF
 
-    if [ -d "$SCRIPT_DIR/simple-api" ]; then
-        cp -r "$SCRIPT_DIR/simple-api" .
+    if [ -d "$SIMPLE_API_TEMP" ]; then
+        cp -r "$SIMPLE_API_TEMP" simple-api
     fi
 
     mkdir -p monitoring
@@ -401,7 +425,7 @@ PROM
     git commit -m "Initialize 06-monitoring-oncall"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -412,7 +436,7 @@ create_module_07() {
     echo "Creating branch: $module"
     
     delete_branch_if_exists "$module"
-    git checkout -b "$module" "$current_branch"
+    git checkout -b "$module" "$BASE_BRANCH"
     
     cat > MODULE_README.md <<'EOF'
 # Module 07: Capstone Project
@@ -461,8 +485,8 @@ Prepare: `git checkout main` → `cheatsheets/chaos-injection-scenarios.md`
 | Chaos response | 20 |
 EOF
 
-    if [ -d "$SCRIPT_DIR/simple-api" ]; then
-        cp -r "$SCRIPT_DIR/simple-api" .
+    if [ -d "$SIMPLE_API_TEMP" ]; then
+        cp -r "$SIMPLE_API_TEMP" simple-api
     fi
 
     git add MODULE_README.md
@@ -470,7 +494,7 @@ EOF
     git commit -m "Initialize 07-capstone with chaos challenge"
     git push -u origin "$module"
     echo "✓ Branch $module created"
-    git checkout "$current_branch"
+    git checkout "$BASE_BRANCH"
 }
 
 # ================================================
@@ -510,3 +534,7 @@ echo "  - templates/"
 echo "  - cheatsheets/"
 echo "  - lab-solutions/"
 echo "  - simple-api/"
+echo ""
+echo "Cleaning up temp cache..."
+rm -rf "$SIMPLE_API_TEMP"
+echo "Done!"

@@ -1,23 +1,39 @@
-# Module 03: Docker & Container Registry
+# Module 00: Setup
 
 ## Purpose
-Build, run, and push container images for simple-api.
+Prepare your workstation for the DevOps workshop.
 
-## Topics
-- Dockerfile fundamentals
-- Multi-stage builds
-- Container security
-- Registry operations
+## Prerequisites
+- GitHub account with SSH key configured
+- macOS, Linux, or Windows with WSL
+- 8GB RAM minimum
 
-## Exercises
-1. **Write a Dockerfile** - Create multi-stage build for simple-api
-2. **Build and Run** - `docker build -t simple-api . && docker run -p 3000:3000 simple-api`
-3. **Push to Registry** - Push to ghcr.io
+## Installation Checklist
 
-## Resources
-- `simple-api/` - Application to containerize (included in this branch)
-- `git checkout main` → `cheatsheets/docker-commands.md`
-- `git checkout main` → `lab-solutions/03-docker-registry/` (if stuck)
+### 1. Git
+```bash
+git --version  # Should be 2.30+
+```
+
+### 2. Docker
+```bash
+docker --version  # Should be 20.10+
+docker run hello-world
+```
+
+### 3. Node.js
+```bash
+node --version  # Should be 18+
+npm --version
+```
+
+## Verification
+Run `./verify-setup.sh` - all checks should pass.
 
 ## Working with Branches
-Next module: `git checkout 04-ci-github-actions`
+
+Switch modules: `git checkout 01-devops-foundations`
+Access templates: `git checkout main`
+
+## Next Steps
+Once verified: `git checkout 01-devops-foundations`
