@@ -1,23 +1,23 @@
-# Module 03: Docker & Container Registry
+# Module 01: DevOps Foundations
 
 ## Purpose
-Build, run, and push container images for simple-api.
+Understand DevOps culture, practices, and metrics.
 
 ## Topics
-- Dockerfile fundamentals
-- Multi-stage builds
-- Container security
-- Registry operations
+- DevOps philosophy and DORA metrics
+- CI/CD overview
+- Blameless postmortem culture
 
 ## Exercises
-1. **Write a Dockerfile** - Create multi-stage build for simple-api
-2. **Build and Run** - `docker build -t simple-api . && docker run -p 3000:3000 simple-api`
-3. **Push to Registry** - Push to ghcr.io
+1. **Team Assessment** - Evaluate against DORA metrics
+2. **Postmortem Practice** - Write improvement recommendations
+3. **Value Stream Mapping** - Map code to production flow
 
 ## Resources
-- `simple-api/` - Application to containerize (included in this branch)
-- `git checkout main` → `cheatsheets/docker-commands.md`
-- `git checkout main` → `lab-solutions/03-docker-registry/` (if stuck)
+Access templates: `git checkout main` → `templates/postmortem-template.md`
 
 ## Working with Branches
-Next module: `git checkout 04-ci-github-actions`
+Next module: `git checkout 02-git-github-prs`
+
+## Next Steps
+Complete exercises, then move to Module 02.
