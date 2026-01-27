@@ -112,6 +112,17 @@ The main branch contains shared resources accessible from all modules:
 
 ```
 DEVOPS-WORKSHOP/ (main branch)
+├── simple-api/                 # Training application for all exercises
+│   ├── index.js                # Simple REST API (~100 lines)
+│   ├── Dockerfile              # Container definition
+│   └── tests/                  # Test files for CI
+├── lab-solutions/              # Solutions for each module (pacing support)
+│   ├── 02-git-github-prs/
+│   ├── 03-docker-registry/
+│   ├── 04-ci-github-actions/
+│   ├── 05-cd-jenkins-portainer/
+│   ├── 06-monitoring-oncall/
+│   └── 07-capstone/
 ├── templates/                  # Reusable templates
 │   ├── dockerfile-starter      # Docker template
 │   ├── workflow-starter.yml    # GitHub Actions template
@@ -122,7 +133,9 @@ DEVOPS-WORKSHOP/ (main branch)
 ├── cheatsheets/                # Quick reference guides
 │   ├── git-commands.md         # Git command reference
 │   ├── docker-commands.md      # Docker command reference
-│   └── oncall-first-10-minutes.md # On-call quick guide
+│   ├── oncall-first-10-minutes.md # On-call quick guide
+│   ├── bad-pr-examples.md      # Day 2: What NOT to do in PRs
+│   └── chaos-injection-scenarios.md # Day 5: Incident simulation
 └── .github/                    # GitHub configuration
     ├── PULL_REQUEST_TEMPLATE.md
     ├── ISSUE_TEMPLATE/
@@ -271,6 +284,18 @@ We provide several issue templates for different purposes:
 
 ## 🎓 Learning Resources
 
+### Simple API (Training Application)
+A deliberately simple REST API for hands-on exercises:
+- **Location**: [`/simple-api`](./simple-api/)
+- **What it does**: Task management with 4 endpoints
+- **Why it exists**: Understandable by non-devs, real enough for meaningful exercises
+- **Used in**: Modules 03-07 (Docker, CI, CD, Monitoring, Capstone)
+
+### Lab Solutions
+If you get stuck, solutions are available. **This is not cheating—it's pacing management.**
+- **Location**: [`/lab-solutions`](./lab-solutions/)
+- Try for 5-10 minutes first, then check solutions to keep pace with the group.
+
 ### Templates
 All templates are located in the [`/templates`](./templates/) directory:
 - Docker: [`dockerfile-starter`](./templates/dockerfile-starter)
@@ -285,6 +310,8 @@ Quick reference guides in the [`/cheatsheets`](./cheatsheets/) directory:
 - [Git Commands](./cheatsheets/git-commands.md)
 - [Docker Commands](./cheatsheets/docker-commands.md)
 - [On-Call First 10 Minutes](./cheatsheets/oncall-first-10-minutes.md)
+- [Bad PR Examples](./cheatsheets/bad-pr-examples.md) - Day 2 teaching material
+- [Chaos Injection Scenarios](./cheatsheets/chaos-injection-scenarios.md) - Day 5 capstone escalation
 
 ## 🤝 Support
 
@@ -337,9 +364,13 @@ Special thanks to all contributors who have helped improve this workshop.
 ## Quick Links
 
 ### Main Branch Resources
+- [Simple API](./simple-api/) - Training application for all exercises
+- [Lab Solutions](./lab-solutions/) - Catch up if stuck (not cheating!)
 - [Git Cheatsheet](./cheatsheets/git-commands.md)
 - [Docker Cheatsheet](./cheatsheets/docker-commands.md)
 - [On-Call Guide](./cheatsheets/oncall-first-10-minutes.md)
+- [Bad PR Examples](./cheatsheets/bad-pr-examples.md) - Day 2 teaching
+- [Chaos Scenarios](./cheatsheets/chaos-injection-scenarios.md) - Day 5 capstone
 - [Templates Directory](./templates/)
 - [Issue Templates](./.github/ISSUE_TEMPLATE/)
 - [PR Template](./.github/PULL_REQUEST_TEMPLATE.md)

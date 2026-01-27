@@ -1,249 +1,512 @@
 #!/bin/bash
 # Setup script to create module branches for the DevOps Workshop
 # Run this script from the repository root after merging the main scaffolding PR
+#
+# Each branch is SELF-CONTAINED with only relevant files for that module.
+# This keeps students focused and avoids confusion from unrelated content.
 
 set -e
 
 echo "Creating module branches for DevOps Workshop..."
 echo "================================================"
 
-modules=(
-    "00-setup"
-    "01-devops-foundations"
-    "02-git-github-prs"
-    "03-docker-registry"
-    "04-ci-github-actions"
-    "05-cd-jenkins-portainer"
-    "06-monitoring-oncall"
-    "07-capstone"
-)
-
-module_titles=(
-'Setup'
-'DevOps Foundations'
-'Git, GitHub & Pull Requests'
-'Docker & Container Registry'
-'Continuous Integration with GitHub Actions'
-'Continuous Delivery with Jenkins & Portainer'
-'Monitoring & On-Call'
-'Capstone Project'
-)
-
-module_descriptions=(
-'Document every step needed to make the workshop repository and local workstation ready for contribution.'
-'Introduce the culture, practices, and metrics that make DevOps teams effective in modern organizations.'
-'Practice collaborative Git workflows that depend on branching, pull requests, and code review.'
-'Build and store container images while learning how registries manage immutable artifacts.'
-'Design and ship repeatable GitHub Actions workflows that verify each change automatically.'
-'Wire Jenkins and Portainer together so teams can push deployments from a central control plane.'
-'Stand up monitoring, alerting, and on-call protocols that keep the platform observable and reliable.'
-'Combine the previous modules into an end-to-end project that spans coding, CI/CD, and operations.'
-)
-
-module_purpose=(
-'This branch captures the baseline tooling, configuration, and verification scripts every student must finish before moving on.'
-'This branch chronicles the DevOps principles and team rituals guiding the workshop exercises.'
-'This branch is reserved for the collaboration labs and docs that teach GitHub workflows and pull requests.'
-'This branch contains the containerization exercises alongside registry uploads that reinforce Docker fundamentals.'
-'This branch stores GitHub Actions templates, verification scripts, and documentation for automated CI.'
-'This branch holds Jenkins + Portainer deployment examples so teams can safely promote builds.'
-'This branch captures monitoring dashboards, instrumentation guides, and incident response checklists.'
-'This branch is the capstone stage where teams combine delivery, infrastructure, and monitoring artifacts into a real-world project.'
-)
-
-module_topics=(
-'- Verify git, SSH, and toolchain versions
-- Configure workspace shortcuts and helpers
-- Validate access to workshop repositories'
-'- Study DevOps culture, ITSM, and metrics
-- Practice collaboration and blameless postmortems
-- Explore system resilience and continuous feedback'
-'- Review git branching models and pull request polish
-- Exercise GitHub issue tracking and review policies
-- Script collaborative merges and conflict resolutions'
-'- Build Dockerfiles for the provided services
-- Push images to the shared registry
-- Reuse templates from `/templates` to keep manifests consistent'
-'- Author GitHub Actions workflows for build/test cycles
-- Use reusable actions and secrets management
-- Run linting, unit, and integration suites automatically'
-'- Configure Jenkins pipelines that consume artifacts from module 04
-- Deploy to Portainer-managed hosts
-- Automate rollbacks and health checks'
-'- Instrument services with Prometheus exporters
-- Send alerts to the configured on-call rotation
-- Document runbook steps for incident commanders'
-'- Combine Git, CI, CD, and monitoring from earlier modules
-- Deliver a working application to production staging
-- Capture lessons learned in a final retrospective'
-)
-
-module_prerequisites=(
-'- Fresh checkout of the workshop repo
-- GitHub access and SSH key configured
-- Local machine meets prerequisites listed in `README.md`'
-'- Completion of module 00 setup
-- A working terminal with GitHub CLI
-- Review the DevOps fundamentals reading pack'
-'- Module 01 understanding of DevOps culture
-- Module 00 environment verified
-- GitHub teammate assigned to review your work'
-'- Module 02 Git/GitHub branch created
-- Docker installed and `docker login` already configured
-- Ability to inspect container manifests'
-'- Module 03 container images pushed
-- GitHub Actions runner status checked
-- Secrets and credentials stored securely'
-'- Module 04 CI pipelines passing
-- Module 05 deployment environment configured
-- Portainer access granted to the study team'
-'- Module 05 pipelines and deployments in master
-- Monitoring exporters already instrumented
-- Incident channel subscription verified'
-'- Every previous module branch explored
-- Ops history documented from earlier labs
-- Capstone project charter filled'
-)
-
-module_objectives=(
-'- Automate workspace verification tasks
-- Create a shared `.env` template for other modules
-- Equip students to start their first branch confidently'
-'- Describe DevOps principles and how they tie to measurable outcomes
-- Identify three collaboration rituals and why they matter
-- Record cultural best practices for the cohort'
-'- Complete pull requests that follow the branching rules
-- Use GitHub reviews to improve code quality
-- Resolve merge conflicts without losing intent'
-'- Produce container images that match the lab artifacts
-- Push to the registry with meaningful tags
-- Verify pulled images run cleanly'
-'- Ship CI workflows that guard the branch
-- Surface lint/test results inside PRs
-- Keep workflow secrets secure'
-'- Use Jenkins pipelines to orchestrate deployments
-- Deploy artifacts to Portainer-managed hosts
-- Demonstrate rollback and health-check procedures'
-'- Set up dashboards that monitor service health
-- Alert a simulated outage and document the response
-- Keep an on-call log for every incident'
-'- Assemble a production-like service with CI/CD and monitoring
-- Validate the delivery pipeline from commit to deployment
-- Reflect on operational learnings in a final write-up'
-)
-
-module_content=(
-'- Step-by-step install scripts for required tools
-- Shared aliases, functions, and lint hooks
-- Module README that confirms prerequisites for the rest of the workshop'
-'- Exercises that compare DevOps outcomes across teams
-- Discussion prompts covering culture and empathy
-- Guided readings that reinforce modern delivery models'
-'- Hands-on labs that create GitHub issues and PRs
-- Code samples demonstrating branching strategies
-- Checklists for reviewing incoming contributions'
-'- Sample Dockerfiles for the services in this repo
-- Registry walkthrough that shows tagging and pushing
-- Troubleshooting tips when images fail to start'
-'- CI templates that run tests suite-wide
-- Documentation for reusable actions and matrix builds
-- Examples of GitHub Actions secrets and environment files'
-'- Jenkinsfile examples that deploy from a release bucket
-- Portainer job definitions that represent blue/green workflows
-- Docs for retry logic and health-check assertions'
-'- Prometheus job configs and Grafana dashboards
-- Alertmanager rules that trigger on specific thresholds
-- Postmortem template for documenting outages'
-'- Capstone README describing the final project
-- Integration tests that span services and delivery pipelines
-- Retrospective notes that capture improvements and learnings'
-)
-
 current_branch=$(git branch --show-current)
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "Current branch: $current_branch"
+echo "Script directory: $SCRIPT_DIR"
 echo ""
 
-module_count=${#modules[@]}
+# ================================================
+# HELPER FUNCTION: Delete existing branch
+# ================================================
+delete_branch_if_exists() {
+    local branch="$1"
+    if git show-ref --verify --quiet "refs/heads/$branch"; then
+        echo "Deleting existing local branch $branch"
+        git branch -D "$branch"
+    fi
+    if git ls-remote --heads origin "$branch" 2>/dev/null | grep -q "$branch"; then
+        echo "Deleting existing remote branch origin/$branch"
+        git push origin --delete "$branch" || true
+    fi
+}
 
-for (( idx=0; idx<module_count; idx++ )); do
-    module="${modules[idx]}"
-    module_title="${module_titles[idx]}"
-    module_description="${module_descriptions[idx]}"
-    module_purpose_entry="${module_purpose[idx]}"
-    module_topics_entry="${module_topics[idx]}"
-    module_prerequisites_entry="${module_prerequisites[idx]}"
-    module_objectives_entry="${module_objectives[idx]}"
-    module_content_entry="${module_content[idx]}"
-
+# ================================================
+# MODULE 00: SETUP
+# ================================================
+create_module_00() {
+    local module="00-setup"
     echo "Creating branch: $module"
-
-    if git show-ref --verify --quiet "refs/heads/$module"; then
-        echo "Deleting existing local branch $module"
-        git branch -D "$module"
-    fi
-
-    if git ls-remote --heads origin "$module" | grep -q "$module"; then
-        echo "Deleting existing remote branch origin/$module"
-        git push origin --delete "$module"
-    fi
-
+    
+    delete_branch_if_exists "$module"
     git checkout -b "$module" "$current_branch"
     
-    cat > MODULE_README.md <<README
-# Module: ${module_title}
+    cat > MODULE_README.md <<'EOF'
+# Module 00: Setup
 
-## Branch Purpose
-${module_purpose_entry}
-
-## Overview
-${module_description}
-
-## Topics Covered
-${module_topics_entry}
+## Purpose
+Prepare your workstation for the DevOps workshop.
 
 ## Prerequisites
-${module_prerequisites_entry}
+- GitHub account with SSH key configured
+- macOS, Linux, or Windows with WSL
+- 8GB RAM minimum
 
-## Learning Objectives
-${module_objectives_entry}
+## Installation Checklist
 
-## Module Content
-${module_content_entry}
+### 1. Git
+```bash
+git --version  # Should be 2.30+
+```
 
-## Resources
-All modules share the same repository-wide resources:
-- Templates: Available in `/templates` directory
-- Cheatsheets: Available in `/cheatsheets` directory
-- Workshop guidance: See `SETUP_INSTRUCTIONS.md`
+### 2. Docker
+```bash
+docker --version  # Should be 20.10+
+docker run hello-world
+```
+
+### 3. Node.js
+```bash
+node --version  # Should be 18+
+npm --version
+```
+
+## Verification
+Run `./verify-setup.sh` - all checks should pass.
+
+## Working with Branches
+
+Switch modules: `git checkout 01-devops-foundations`
+Access templates: `git checkout main`
 
 ## Next Steps
-Iterate on your module's docs, labs, and automation here. Once validated, push and open a PR toward the next module branch.
+Once verified: `git checkout 01-devops-foundations`
+EOF
 
-## Help and Support
-If you run into issues:
-1. Review this README plus the referenced cheatsheets.
-2. Search existing issues before opening a new one.
-3. Open an issue with the branch name and context when you need help.
-4. Pair with a teammate or instructor if you hit a blocker.
-README
-    
-    git add MODULE_README.md
-    git commit -m "Initialize $module branch with module README"
-    git push -u origin "$module"
+    cat > verify-setup.sh <<'SCRIPT'
+#!/bin/bash
+echo "DevOps Workshop - Setup Verification"
+echo "====================================="
 
-    echo "✓ Branch $module created and pushed"
-    echo ""
+check() {
+    if $1 &>/dev/null; then echo "✅ $2"; else echo "❌ $2"; fi
+}
 
-    git checkout "$current_branch"
-done
+check "git --version" "Git installed"
+check "docker --version" "Docker installed"
+check "docker info" "Docker running"
+check "node --version" "Node.js installed"
 
-echo "================================================"
-echo "All module branches created successfully!"
 echo ""
-echo "Students can now access modules using:"
-echo "  git checkout <module-branch-name>"
+ssh -T git@github.com 2>&1 | grep -q "successfully" && echo "✅ GitHub SSH" || echo "⚠️  Check GitHub SSH"
+SCRIPT
+    chmod +x verify-setup.sh
+
+    git add MODULE_README.md verify-setup.sh
+    git commit -m "Initialize 00-setup with verification script"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 01: DEVOPS FOUNDATIONS
+# ================================================
+create_module_01() {
+    local module="01-devops-foundations"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 01: DevOps Foundations
+
+## Purpose
+Understand DevOps culture, practices, and metrics.
+
+## Topics
+- DevOps philosophy and DORA metrics
+- CI/CD overview
+- Blameless postmortem culture
+
+## Exercises
+1. **Team Assessment** - Evaluate against DORA metrics
+2. **Postmortem Practice** - Write improvement recommendations
+3. **Value Stream Mapping** - Map code to production flow
+
+## Resources
+Access templates: `git checkout main` → `templates/postmortem-template.md`
+
+## Working with Branches
+Next module: `git checkout 02-git-github-prs`
+
+## Next Steps
+Complete exercises, then move to Module 02.
+EOF
+
+    mkdir -p exercises && touch exercises/.gitkeep
+    git add MODULE_README.md exercises/
+    git commit -m "Initialize 01-devops-foundations"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 02: GIT, GITHUB & PRS
+# ================================================
+create_module_02() {
+    local module="02-git-github-prs"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 02: Git, GitHub & Pull Requests
+
+## Purpose
+Practice branching, PRs, code review, and conflict resolution.
+
+## Topics
+- Git branching strategies
+- Writing effective PRs
+- Code review best practices
+- Merge conflict resolution
+
+## Exercises
+1. **Write a Good PR** - Use the PR template
+2. **Code Review** - Review a teammate's PR
+3. **Resolve Conflicts** - Create and resolve a merge conflict
+
+## Resources
+- `git checkout main` → `cheatsheets/git-commands.md`
+- `git checkout main` → `cheatsheets/bad-pr-examples.md` (Day 2 teaching material)
+- `git checkout main` → `lab-solutions/02-git-github-prs/` (if stuck)
+
+## Working with Branches
+Next module: `git checkout 03-docker-registry`
+EOF
+
+    git add MODULE_README.md
+    git commit -m "Initialize 02-git-github-prs"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 03: DOCKER & CONTAINER REGISTRY
+# ================================================
+create_module_03() {
+    local module="03-docker-registry"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 03: Docker & Container Registry
+
+## Purpose
+Build, run, and push container images for simple-api.
+
+## Topics
+- Dockerfile fundamentals
+- Multi-stage builds
+- Container security
+- Registry operations
+
+## Exercises
+1. **Write a Dockerfile** - Create multi-stage build for simple-api
+2. **Build and Run** - `docker build -t simple-api . && docker run -p 3000:3000 simple-api`
+3. **Push to Registry** - Push to ghcr.io
+
+## Resources
+- `simple-api/` - Application to containerize (included in this branch)
+- `git checkout main` → `cheatsheets/docker-commands.md`
+- `git checkout main` → `lab-solutions/03-docker-registry/` (if stuck)
+
+## Working with Branches
+Next module: `git checkout 04-ci-github-actions`
+EOF
+
+    # Copy simple-api
+    if [ -d "$SCRIPT_DIR/simple-api" ]; then
+        cp -r "$SCRIPT_DIR/simple-api" .
+    fi
+
+    git add MODULE_README.md
+    [ -d simple-api ] && git add simple-api/
+    git commit -m "Initialize 03-docker-registry with simple-api"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 04: CI WITH GITHUB ACTIONS
+# ================================================
+create_module_04() {
+    local module="04-ci-github-actions"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 04: CI with GitHub Actions
+
+## Purpose
+Build automated CI pipelines that test and build on every push.
+
+## Topics
+- GitHub Actions workflow syntax
+- Triggers and events
+- Secrets management
+- Artifact handling
+
+## Exercises
+1. **Create CI Workflow** - `.github/workflows/ci.yml`
+2. **Add Status Badge** - Show build status in README
+3. **Cache Dependencies** - Improve build speed
+
+## Resources
+- `simple-api/` - Application with tests (included)
+- `git checkout main` → `templates/workflow-starter.yml`
+- `git checkout main` → `lab-solutions/04-ci-github-actions/` (if stuck)
+
+## Working with Branches
+Next module: `git checkout 05-cd-jenkins-portainer`
+EOF
+
+    if [ -d "$SCRIPT_DIR/simple-api" ]; then
+        cp -r "$SCRIPT_DIR/simple-api" .
+    fi
+
+    git add MODULE_README.md
+    [ -d simple-api ] && git add simple-api/
+    git commit -m "Initialize 04-ci-github-actions"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 05: CD WITH JENKINS & PORTAINER
+# ================================================
+create_module_05() {
+    local module="05-cd-jenkins-portainer"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 05: CD with Jenkins & Portainer
+
+## Purpose
+Deploy applications using Jenkins pipelines and Portainer.
+
+## Topics
+- Jenkins pipeline syntax
+- Multi-environment deployments
+- Blue-green deployments
+- Rollback procedures
+
+## Exercises
+1. **Create Jenkinsfile** - Build and deploy pipeline
+2. **Deploy to Staging** - Use Portainer
+3. **Blue-Green Deployment** - Zero-downtime deploy
+
+## Resources
+- `simple-api/` - Application to deploy (included)
+- `git checkout main` → `templates/Jenkinsfile-starter`
+- `git checkout main` → `lab-solutions/05-cd-jenkins-portainer/` (if stuck)
+
+## Working with Branches
+Next module: `git checkout 06-monitoring-oncall`
+EOF
+
+    if [ -d "$SCRIPT_DIR/simple-api" ]; then
+        cp -r "$SCRIPT_DIR/simple-api" .
+    fi
+
+    git add MODULE_README.md
+    [ -d simple-api ] && git add simple-api/
+    git commit -m "Initialize 05-cd-jenkins-portainer"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 06: MONITORING & ON-CALL
+# ================================================
+create_module_06() {
+    local module="06-monitoring-oncall"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 06: Monitoring & On-Call
+
+## Purpose
+Set up monitoring, alerting, and incident response.
+
+## Topics
+- Prometheus metrics
+- Grafana dashboards
+- Alertmanager
+- Incident response
+
+## Exercises
+1. **Configure Prometheus** - Scrape `/metrics` endpoint
+2. **Create Dashboard** - Grafana for request rate/latency
+3. **Set Up Alerts** - Error rate and downtime alerts
+4. **Incident Drill** - Respond to simulated incident
+
+## Resources
+- `simple-api/` - Has /metrics endpoint (included)
+- `monitoring/prometheus.yml` - Starter config (included)
+- `git checkout main` → `cheatsheets/oncall-first-10-minutes.md`
+- `git checkout main` → `cheatsheets/chaos-injection-scenarios.md`
+- `git checkout main` → `lab-solutions/06-monitoring-oncall/` (if stuck)
+
+## Working with Branches
+Next module: `git checkout 07-capstone`
+EOF
+
+    if [ -d "$SCRIPT_DIR/simple-api" ]; then
+        cp -r "$SCRIPT_DIR/simple-api" .
+    fi
+
+    mkdir -p monitoring
+    cat > monitoring/prometheus.yml <<'PROM'
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'simple-api'
+    static_configs:
+      - targets: ['localhost:3000']
+    metrics_path: /metrics
+PROM
+
+    git add MODULE_README.md monitoring/
+    [ -d simple-api ] && git add simple-api/
+    git commit -m "Initialize 06-monitoring-oncall"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MODULE 07: CAPSTONE PROJECT
+# ================================================
+create_module_07() {
+    local module="07-capstone"
+    echo "Creating branch: $module"
+    
+    delete_branch_if_exists "$module"
+    git checkout -b "$module" "$current_branch"
+    
+    cat > MODULE_README.md <<'EOF'
+# Module 07: Capstone Project
+
+## Purpose
+Combine modules 01-06 into a production-ready deployment.
+
+## Requirements Checklist
+- [ ] Feature branch workflow with PRs
+- [ ] Multi-stage Dockerfile with health check
+- [ ] CI pipeline running tests on every PR
+- [ ] CD pipeline with staging → production
+- [ ] Prometheus + Grafana monitoring
+- [ ] At least 2 alerts configured
+- [ ] README + runbook documentation
+
+## 🔥 The Chaos Challenge
+
+During your demo, expect **chaos injection**:
+1. An unexpected failure will occur
+2. You must diagnose using your monitoring
+3. A SECOND failure may occur mid-recovery
+4. Tests prioritization under pressure
+
+Prepare: `git checkout main` → `cheatsheets/chaos-injection-scenarios.md`
+
+## Presentation (10 minutes)
+1. Architecture overview
+2. CI/CD pipeline demo
+3. Monitoring walkthrough
+4. Live incident response (chaos!)
+5. Lessons learned
+
+## Resources
+- `simple-api/` - Your application (included)
+- `git checkout main` → `templates/presentation-template.md`
+- `git checkout main` → `lab-solutions/07-capstone/` (reference implementation)
+
+## Grading
+| Component | Points |
+|-----------|--------|
+| CI/CD pipeline | 25 |
+| Containerization | 20 |
+| Monitoring/alerting | 20 |
+| Documentation | 15 |
+| Chaos response | 20 |
+EOF
+
+    if [ -d "$SCRIPT_DIR/simple-api" ]; then
+        cp -r "$SCRIPT_DIR/simple-api" .
+    fi
+
+    git add MODULE_README.md
+    [ -d simple-api ] && git add simple-api/
+    git commit -m "Initialize 07-capstone with chaos challenge"
+    git push -u origin "$module"
+    echo "✓ Branch $module created"
+    git checkout "$current_branch"
+}
+
+# ================================================
+# MAIN EXECUTION
+# ================================================
+
+create_module_00
+create_module_01
+create_module_02
+create_module_03
+create_module_04
+create_module_05
+create_module_06
+create_module_07
+
+echo ""
+echo "================================================"
+echo "All module branches created!"
+echo ""
+echo "Branch structure:"
+echo "  - Each branch is SELF-CONTAINED"
+echo "  - Only relevant files for that module"
+echo "  - Minimal MODULE_README.md"
 echo ""
 echo "Available branches:"
-for module in "${modules[@]}"; do
-    echo "  - $module"
-done
+echo "  - 00-setup"
+echo "  - 01-devops-foundations"
+echo "  - 02-git-github-prs"
+echo "  - 03-docker-registry"
+echo "  - 04-ci-github-actions"
+echo "  - 05-cd-jenkins-portainer"
+echo "  - 06-monitoring-oncall"
+echo "  - 07-capstone"
+echo ""
+echo "Shared resources on main:"
+echo "  - templates/"
+echo "  - cheatsheets/"
+echo "  - lab-solutions/"
+echo "  - simple-api/"

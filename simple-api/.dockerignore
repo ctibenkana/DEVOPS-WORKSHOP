@@ -1,0 +1,44 @@
+# ================================================
+# .dockerignore - Files to exclude from Docker builds
+# ================================================
+# Similar to .gitignore, but for Docker.
+# These files won't be copied into the container.
+
+# Node.js
+node_modules
+npm-debug.log
+yarn-error.log
+
+# Testing
+coverage
+*.test.js
+tests/
+jest.config.js
+
+# Development
+.env
+.env.local
+.env.*.local
+
+# Documentation (not needed in container)
+README.md
+docs/
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files (meta - don't copy Dockerfile into itself)
+Dockerfile
+docker-compose*.yml
+.dockerignore
