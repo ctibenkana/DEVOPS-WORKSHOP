@@ -1,0 +1,77 @@
+# Dockerfile Starter Template
+# This is a multi-stage Dockerfile template for a typical application
+# Customize based on your application's needs
+
+#############################################
+# Stage 1: Build Stage
+#############################################
+# Use an appropriate base image for your build
+FROM node:18-bullseye-slim AS builder
+
+# Update OS packages to pick up security fixes
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /app
+
+# Copy dependency files first (for better caching)
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci --only=production
+
+# Copy application source code
+COPY . .
+
+# Build the application (if needed)
+# RUN npm run build
+
+#############################################
+# Stage 2: Production Stage
+#############################################
+# Use a minimal base image for production
+FROM node:18-bullseye-slim
+
+# Update OS packages to pick up security fixes
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && rm -rf /var/lib/apt/lists/*
+
+# Add metadata labels
+LABEL maintainer="your-team@example.com"
+LABEL description="Your application description"
+LABEL version="1.0.0"
+
+# Create a non-root user for security
+RUN addgroup -g 1001 -S appgroup && \
+    adduser -S appuser -u 1001 -G appgroup
+
+# Set working directory
+WORKDIR /app
+
+# Copy only necessary files from builder stage
+COPY --from=builder --chown=appuser:appgroup /app/node_modules ./node_modules
+COPY --from=builder --chown=appuser:appgroup /app .
+
+# Switch to non-root user
+USER appuser
+
+# Expose the application port
+EXPOSE 3000
+
+# Health check (optional but recommended)
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD node healthcheck.js || exit 1
+
+# Set environment variables (with defaults)
+ENV NODE_ENV=production \
+    PORT=3000
+
+# Start the application
+CMD ["node", "index.js"]
+
+#############################################
+# Build and Run Instructions
+#############################################
+# Build: docker build -t your-app:latest .
+# Run: docker run -p 3000:3000 your-app:latest
+# With env vars: docker run -p 3000:3000 -e NODE_ENV=production your-app:latest
+#############################################

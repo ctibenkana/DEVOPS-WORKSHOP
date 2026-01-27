@@ -1,0 +1,20 @@
+# CODEOWNERS - Code ownership and review requirements
+# Documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+# These owners will be requested for review when someone opens a pull request
+* @Uganda-Christian-University/devops-team
+
+# GitHub configuration and workflows
+/.github/ @Uganda-Christian-University/devops-leads
+
+# Templates and cheatsheets - require review from leads
+/templates/ @Uganda-Christian-University/devops-leads
+/cheatsheets/ @Uganda-Christian-University/devops-leads
+
+# Documentation
+*.md @Uganda-Christian-University/devops-leads
+
+# Module branches (when PRs are made against them)
+# Note: Module-specific code ownership should be defined in each module branch's CODEOWNERS if needed
+

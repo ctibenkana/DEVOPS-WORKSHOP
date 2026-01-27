@@ -1,0 +1,188 @@
+// Jenkinsfile Starter Template
+// Declarative Pipeline for CI/CD
+// Customize stages and steps based on your application needs
+
+pipeline {
+    agent any
+    
+    // Environment variables
+    environment {
+        APP_NAME = 'your-application'
+        DOCKER_REGISTRY = 'your-registry.example.com'
+        DOCKER_CREDENTIALS = credentials('docker-registry-credentials')
+        BUILD_VERSION = "${env.BUILD_NUMBER}"
+        DEPLOY_ENV = 'staging'
+    }
+    
+    // Pipeline parameters (can be set when triggering manually)
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['staging', 'production'],
+            description: 'Target deployment environment'
+        )
+        booleanParam(
+            name: 'RUN_TESTS',
+            defaultValue: true,
+            description: 'Run automated tests'
+        )
+        booleanParam(
+            name: 'SKIP_DEPLOY',
+            defaultValue: false,
+            description: 'Skip deployment stage'
+        )
+    }
+    
+    // Build triggers
+    triggers {
+        // Poll SCM every 15 minutes
+        pollSCM('H/15 * * * *')
+        // Trigger on upstream job completion
+        // upstream(upstreamProjects: 'upstream-job', threshold: hudson.model.Result.SUCCESS)
+    }
+    
+    // Build options
+    options {
+        // Keep only last 10 builds
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        // Timeout after 30 minutes
+        timeout(time: 30, unit: 'MINUTES')
+        // Disable concurrent builds
+        disableConcurrentBuilds()
+        // Add timestamps to console output
+        timestamps()
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                echo "Checking out source code..."
+                checkout scm
+                
+                script {
+                    env.GIT_COMMIT_SHORT = sh(
+                        script: "git rev-parse --short HEAD",
+                        returnStdout: true
+                    ).trim()
+                }
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                echo "Building application..."
+                sh '''
+                    echo "Installing dependencies..."
+                    npm ci
+                    
+                    echo "Building application..."
+                    npm run build
+                '''
+            }
+        }
+        
+        stage('Test') {
+            when {
+                expression { params.RUN_TESTS == true }
+            }
+            steps {
+                echo "Running tests..."
+                sh '''
+                    npm run lint
+                    npm test
+                '''
+            }
+            post {
+                always {
+                    // Publish test results
+                    junit '**/test-results/*.xml'
+                    // Publish coverage report
+                    publishHTML([
+                        reportDir: 'coverage',
+                        reportFiles: 'index.html',
+                        reportName: 'Coverage Report'
+                    ])
+                }
+            }
+        }
+        
+        stage('Build Docker Image') {
+            steps {
+                echo "Building Docker image..."
+                script {
+                    env.IMAGE_TAG = "${env.DOCKER_REGISTRY}/${env.APP_NAME}:${env.BUILD_VERSION}"
+                    env.IMAGE_LATEST = "${env.DOCKER_REGISTRY}/${env.APP_NAME}:latest"
+                    
+                    sh """
+                        docker build -t ${env.IMAGE_TAG} .
+                        docker tag ${env.IMAGE_TAG} ${env.IMAGE_LATEST}
+                    """
+                }
+            }
+        }
+        
+        stage('Push Docker Image') {
+            steps {
+                echo "Pushing Docker image to registry..."
+                sh """
+                    echo ${DOCKER_CREDENTIALS_PSW} | docker login ${env.DOCKER_REGISTRY} -u ${DOCKER_CREDENTIALS_USR} --password-stdin
+                    docker push ${env.IMAGE_TAG}
+                    docker push ${env.IMAGE_LATEST}
+                    docker logout ${env.DOCKER_REGISTRY}
+                """
+            }
+        }
+        
+        stage('Deploy') {
+            when {
+                expression { params.SKIP_DEPLOY == false }
+            }
+            steps {
+                echo "Deploying to ${params.ENVIRONMENT}..."
+                script {
+                    // Example deployment commands
+                    sh """
+                        echo "Deploying version ${env.BUILD_VERSION} to ${params.ENVIRONMENT}"
+                        # Add your deployment commands here
+                        # Examples:
+                        # - docker stack deploy
+                        # - kubectl apply
+                        # - ansible-playbook
+                        # - curl to deployment API
+                    """
+                }
+            }
+        }
+        
+        stage('Smoke Tests') {
+            when {
+                expression { params.SKIP_DEPLOY == false }
+            }
+            steps {
+                echo "Running smoke tests..."
+                sh '''
+                    # Add smoke test commands here
+                    echo "Checking application health..."
+                    # curl -f http://your-app/health || exit 1
+                '''
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo "Pipeline completed successfully!"
+            // Send success notification
+            // slackSend(color: 'good', message: "Build Successful: ${env.JOB_NAME} #${env.BUILD_NUMBER}")
+        }
+        failure {
+            echo "Pipeline failed!"
+            // Send failure notification
+            // slackSend(color: 'danger', message: "Build Failed: ${env.JOB_NAME} #${env.BUILD_NUMBER}")
+        }
+        always {
+            // Clean up workspace
+            cleanWs()
+        }
+    }
+}

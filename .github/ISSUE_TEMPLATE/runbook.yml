@@ -1,0 +1,81 @@
+name: Runbook Request
+description: Request a new operational runbook or update an existing one
+title: "[Runbook]: "
+labels: ["runbook", "documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Runbook Request
+        Use this template to request a new runbook or update an existing operational procedure.
+
+  - type: dropdown
+    id: runbook-type
+    attributes:
+      label: Type of Runbook
+      description: What type of runbook is needed?
+      options:
+        - New runbook
+        - Update existing runbook
+        - Fix/correction in existing runbook
+    validations:
+      required: true
+
+  - type: input
+    id: service-component
+    attributes:
+      label: Service/Component
+      description: Which service or component does this runbook cover?
+      placeholder: "e.g., Jenkins deployment, Docker registry, monitoring alerts"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario/Problem
+      description: What scenario or problem does this runbook address?
+      placeholder: Describe the operational scenario or incident type this runbook should help with
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-state
+    attributes:
+      label: Current State (for updates)
+      description: If updating an existing runbook, what's currently documented?
+      placeholder: Link to existing runbook or describe current state
+
+  - type: textarea
+    id: desired-content
+    attributes:
+      label: Desired Content
+      description: What should be included in this runbook?
+      placeholder: |
+        - Prerequisites
+        - Step-by-step procedures
+        - Troubleshooting steps
+        - Rollback procedures
+        - etc.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How urgent is this runbook?
+      options:
+        - Critical (blocking production incidents)
+        - High (frequent operational need)
+        - Medium (occasional need)
+        - Low (nice to have)
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Additional Context
+      description: Any other context, links, or examples that would help?
+      placeholder: Links to related incidents, documentation, etc.
