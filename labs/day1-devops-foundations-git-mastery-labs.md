@@ -34,7 +34,7 @@ This document contains three progressive hands-on labs designed for Day 1 of the
 
    # Create a new branch for your work. 
    # Replace <your surname> with your surname like kasasira
-   git checkout -b day1-practice-<your surname>$(date +%s)
+   git switch -b day1-practice-<your surname>$(date +%s)
    ```
 2. **Understand the repository structure**:
 
