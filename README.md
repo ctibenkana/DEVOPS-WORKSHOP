@@ -8,11 +8,6 @@ Understand DevOps culture, practices, and metrics.
 - CI/CD overview
 - Blameless postmortem culture
 
-## Exercises
-1. **Team Assessment** - Evaluate against DORA metrics
-2. **Postmortem Practice** - Write improvement recommendations
-3. **Value Stream Mapping** - Map code to production flow
-
 ## Resources
 Access templates: `git checkout main` → `templates/postmortem-template.md`
 
