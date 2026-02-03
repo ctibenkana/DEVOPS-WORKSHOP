@@ -6,7 +6,7 @@ Understand DevOps culture, practices, and metrics.
 ## Topics
 - DevOps philosophy and DORA metrics
 - CI/CD overview
-- Blameless postmortem culture
+- Blameless postmortem cultureeddfsd
 
 ## Resources
 Access templates: `git checkout main` → `templates/postmortem-template.md`
